@@ -5,7 +5,7 @@ Pipeline (Remotion does the graphics, ffmpeg does the heavy video):
   base      4K base cut (voice-synced, gameplay sped up to match speech, face shots with the chin pinned)
   final     base + Remotion overlay PNG sequence + mixed audio -> media/upload_ready/4k/
 
-Usage:  python build_student_of_the_year.py plan|base|final
+Usage:  python media/student_of_the_year/build_student_of_the_year.py plan|base|final
 """
 import json, subprocess, sys, wave
 from pathlib import Path
@@ -13,7 +13,7 @@ import av
 import imageio_ffmpeg
 import numpy as np
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[2]   # repo root (script lives in media/<video>/)
 SRC = ROOT / "media" / "student_of_the_year"
 WORK = SRC / "work"
 REMO = ROOT / "reels-remotion"

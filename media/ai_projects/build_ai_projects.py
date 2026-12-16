@@ -2,7 +2,7 @@
 Captions sit just under the chin; keyword text sits just above the head (or below the captions if the head leaves no room).
 Clip 1 starts as recorded (phone moving to the face). Every clip is cut when the eyes leave the camera.
 
-Usage:  python build_overtime.py [--preview]
+Usage:  python media/ai_projects/build_ai_projects.py [--preview]
 Output: media/upload_ready/4k/ai_projects_reel_4k.mp4   (preview -> media/overtime/work/)
 """
 import json, subprocess, sys
@@ -12,7 +12,7 @@ import imageio_ffmpeg
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[2]   # repo root (script lives in media/<video>/)
 SRC = ROOT / "media" / "ai_projects"
 WORK = SRC / "work"
 OUT = ROOT / "media/upload_ready/4k"

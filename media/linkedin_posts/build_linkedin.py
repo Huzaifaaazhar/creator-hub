@@ -1,7 +1,7 @@
 """LinkedIn-posts reel: 8 talking-head clips -> sharp jump cuts, instant punch zooms, captions,
 LinkedIn-style icon cards + whoosh/impact sound design.  9:16, 2160x3840.
 
-Usage:  python build_linkedin.py [--preview]
+Usage:  python media/linkedin_posts/build_linkedin.py [--preview]
 Needs:  media/linkedin_posts/work/words.json  (made by analyze.py + words_fix.py)
 Output: media/upload_ready/4k/linkedin_posts_reel_4k.mp4  (preview -> media/linkedin_posts/work/)
 Reuses the caption/ffmpeg helpers in build_reel.py.
@@ -10,6 +10,8 @@ import json, sys, wave
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+import sys; from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # repo root: build_reel.py lives there
 import build_reel as br
 
 VIDEO = "linkedin_posts"

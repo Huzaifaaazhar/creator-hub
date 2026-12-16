@@ -3,7 +3,7 @@ Clips 1-2 are face only. From clip 3 the edit swaps between full face, split scr
 and full-screen gameplay; gameplay is retimed to each spoken line. Headlines sit above the head, captions below the chin.
 Clip 1 keeps the camera-to-face start.
 
-Usage:  python build_knives_out.py [--preview]
+Usage:  python media/knives_out/build_knives_out.py [--preview]
 Output: media/upload_ready/4k/knives_out_reel_4k.mp4   (preview -> media/knives_out/work/)
 """
 import json, subprocess, sys
@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from knives_out_plan import CLIPS, TAKE, START, END, FREEZE, HOLD_IN, FIX, WORDS, PLAN, HEADS
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[2]   # repo root (script lives in media/<video>/)
 SRC = ROOT / "media" / "knives_out"
 WORK = SRC / "work"
 OUT = ROOT / "media/upload_ready/4k"

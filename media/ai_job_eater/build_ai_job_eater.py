@@ -3,7 +3,7 @@ Captions sit just under the chin; headlines just above the head. While the Stanf
 report pages (crops in work/sources: PwC press release, Stanford AI Index 2026 ch.4) are shown over a blurred take.
 Clip 1 keeps the camera-to-face start. False starts are removed (clips 2, 4, 7).
 
-Usage:  python build_ai_job_eater.py [--preview]
+Usage:  python media/ai_job_eater/build_ai_job_eater.py [--preview]
 Output: media/upload_ready/4k/ai_job_eater_reel_4k.mp4   (preview -> media/ai_job_eater/work/)
 """
 import json, subprocess, sys
@@ -13,7 +13,7 @@ import imageio_ffmpeg
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[2]   # repo root (script lives in media/<video>/)
 SRC = ROOT / "media" / "ai_job_eater"
 WORK = SRC / "work"
 OUT = ROOT / "media/upload_ready/4k"

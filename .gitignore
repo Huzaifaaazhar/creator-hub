@@ -13,4 +13,6 @@ build/
 .vscode/
 .DS_Store
 Thumbs.db
-media/
+# footage, renders and scratch stay out of git; the build scripts in media/<video>/ stay tracked
+media/*/*
+!media/*/*.py

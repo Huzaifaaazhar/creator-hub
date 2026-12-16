@@ -3,7 +3,7 @@ Montserrat Bold with shadows (NO text backgrounds): headlines above the head, ca
 Cutaways: real arXiv pages (persona bias, emotional prompts) and a ChatGPT-style typing visual synced to the spoken words.
 Clip 1 keeps the camera-to-face start.
 
-Usage:  python build_how_to_prompt.py [--preview]
+Usage:  python media/how_to_prompt/build_how_to_prompt.py [--preview]
 Output: media/upload_ready/4k/how_to_prompt_reel_4k.mp4   (preview -> media/how_to_prompt/work/)
 """
 import json, math, subprocess, sys
@@ -13,7 +13,7 @@ import imageio_ffmpeg
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[2]   # repo root (script lives in media/<video>/)
 SRC = ROOT / "media" / "how_to_prompt"
 WORK = SRC / "work"
 OUT = ROOT / "media/upload_ready/4k"

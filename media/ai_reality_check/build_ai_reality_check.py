@@ -2,7 +2,7 @@
 cut when the speaker reaches for the phone's stop button), instant punch zooms, Alfa Slab One captions
 just under the chin, title chips above the head.  Ink #1B1B26 / gold #C9A24B.  9:16, 2160x3840.
 
-Usage:  python build_ai_reality_check.py [--preview]
+Usage:  python media/ai_reality_check/build_ai_reality_check.py [--preview]
 Needs:  media/ai_reality_check/work/words.json (analyze.py), work/fonts/AlfaSlabOne.ttf
 Output: media/upload_ready/4k/ai_reality_check_reel_4k.mp4   (preview -> media/ai_reality_check/work/)
 """
@@ -10,6 +10,8 @@ import json, sys
 import av
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+import sys; from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # repo root: build_reel.py lives there
 import build_reel as br
 
 VIDEO = "ai_reality_check"

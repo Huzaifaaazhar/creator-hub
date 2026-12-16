@@ -4,7 +4,7 @@ Palette: charcoal / warm browns / muted orange / cool blue; text flips light or 
 Captions sit just under the chin; headline text just above the head (or under the captions when there is no room).
 Retakes removed (clip 1 keeps its camera-to-face move before the good take). Second-last shot: spinning totem; last: clip 13.
 
-Usage:  python build_inception.py [--preview]
+Usage:  python media/inception/build_inception.py [--preview]
 Output: media/upload_ready/4k/inception_reel_4k.mp4   (preview -> media/inception/work/)
 """
 import json, subprocess, sys
@@ -14,7 +14,7 @@ import imageio_ffmpeg
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[2]   # repo root (script lives in media/<video>/)
 SRC = ROOT / "media" / "inception"
 WORK = SRC / "work"
 OUT = ROOT / "media/upload_ready/4k"

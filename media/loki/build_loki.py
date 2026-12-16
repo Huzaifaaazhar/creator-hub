@@ -4,7 +4,7 @@ Palette: emerald, tarnished gold, retro orange, sepia on obsidian outline. The t
 Captions sit just under the chin; keyword text sits just above the head (or under the captions if the head leaves no room).
 Clip 1 keeps the camera-to-face start untouched. Gameplay is sped up to fit each spoken line.
 
-Usage:  python build_loki.py [--preview]
+Usage:  python media/loki/build_loki.py [--preview]
 Output: media/upload_ready/4k/loki_reel_4k.mp4   (preview -> media/loki/work/)
 """
 import json, random, subprocess, sys
@@ -14,7 +14,7 @@ import imageio_ffmpeg
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[2]   # repo root (script lives in media/<video>/)
 SRC = ROOT / "media" / "loki"
 WORK = SRC / "work"
 OUT = ROOT / "media/upload_ready/4k"

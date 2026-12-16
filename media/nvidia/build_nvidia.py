@@ -1,13 +1,15 @@
 """NVIDIA reel: talking-head clips 1-9, instant cuts + punch zooms, Jost captions just under the chin,
 quick news-image cutaways.  NVIDIA green / black / white only.  9:16, 2160x3840.
 
-Usage:  python build_nvidia.py [--preview]
+Usage:  python media/nvidia/build_nvidia.py [--preview]
 Needs:  media/nvidia/work/words.json (analyze.py + words_fix.py), media/nvidia/work/fonts/Jost.ttf
 Output: media/upload_ready/4k/nvidia_reel_4k.mp4   (preview -> media/nvidia/work/)
 """
 import json, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+import sys; from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # repo root: build_reel.py lives there
 import build_reel as br
 
 VIDEO = "nvidia"
