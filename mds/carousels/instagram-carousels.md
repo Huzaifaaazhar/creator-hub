@@ -24,9 +24,9 @@ Rules to apply:
 5. Deliver PNGs in chat with the exact caption + 15 keywords + 5 hashtags.
 6. Build with `media/carousels/build_carousels_3d.py`: three.js renders the 3D (`3d/scene.js`: kinds `tile`, `sphere`, `cube`, `text`, `glyph`, `torus`; glyphs circle/quarter/square/half/triangle/spark/bookmark/check), HTML/CSS lays out the widgets, headless Chromium screenshots 1080x1350. Setup: `cd media/carousels && npm i three opentype.js`. Flatten overlapping font contours first (fontTools `removeOverlaps`) or letters look notched.
 7. Real brand logos on every slide that names a tool or company: `simple-icons` npm; OpenAI from `@lobehub/icons-static-svg` (simple-icons dropped it; Slack and Adobe are missing from both, so skip them). Never redraw a logo from memory.
-8. Every new carousel differs from the previous ones in design AND colour (background type, palette, hero object, type pairing). Dark glossy 3D (A, B) is one look; C is cream paper + ink + green with a matte voxel robot (`build_carousel_c.py`). Unused looks from the references: black + orange construction-brutalist, white split compare cards, peach numbered UI step grid.
+8. Every new carousel differs from the previous ones in design AND colour (background type, palette, hero object, type pairing). Dark glossy 3D (A, B) is one look; C is cream paper + ink + green with a matte voxel robot (`build_carousel_c.py`). D is an acid-yellow poster with a white dot-grid panel, piano-black/chrome 3D and a wide display face (`build_carousel_d.py`). No date and no issue number (`Nº`) on any carousel from D onward. Unused looks from the references: black + orange construction-brutalist, white split compare cards, peach numbered UI step grid.
 
-Palettes used so far: C `#EFE8D8` paper + ink `#10140F` + green `#0E8F50` + marker yellow `#FFD84A`; A `#070A1E` navy + blue `#2E5BFF` + orange `#FF7A3D` + lime `#C6F000`; B `#12051F` plum + magenta `#FF2D87` + cyan `#22E5D3` + tangerine `#FF8A1F`.
+Palettes used so far: D `#FFE600` yellow + ink `#0A0A0A` + off-white `#FAFAF5`; C `#EFE8D8` paper + ink `#10140F` + green `#0E8F50` + marker yellow `#FFD84A`; A `#070A1E` navy + blue `#2E5BFF` + orange `#FF7A3D` + lime `#C6F000`; B `#12051F` plum + magenta `#FF2D87` + cyan `#22E5D3` + tangerine `#FF8A1F`.
 
 ---
 
