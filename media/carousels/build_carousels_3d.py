@@ -16,6 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATE = "Dec. 17, 2026"
+HANDLE = "@chainofthoughts.ai"
 PORT = 8765
 
 # ---------------------------------------------------------------------------------------------- 3D assets
@@ -174,7 +175,7 @@ def inner_slide(theme, n, total, tag, hl_html, sub, teaser, hero, issue="Nº 01"
     return doc(theme, hero
                + f'<div class="top" style="left:56px;color:{theme["hl"]}">{tag}</div><div class="top" style="right:56px;color:rgba(244,238,227,.8)">{date}</div>'
                + f'<div class="h" style="color:#F4EEE3">{hl_html}</div><div class="sub" style="top:{st}px">{sub}</div>' + cta
-               + f'<div class="foot"><span>{issue}  ·  {tag.title().replace("Ai","AI")}</span><span>{n:02d} / {total:02d}</span></div>')
+               + f'<div class="foot"><span>{issue}  ·  {HANDLE}</span><span>{n:02d} / {total:02d}</span></div>')
 
 
 def hl(theme, t):
@@ -196,7 +197,7 @@ def a1():
     inner = (sparkles([(130, 760, 20), (950, 640, 26), (890, 420, 14), (300, 560, 12), (700, 1010, 14)], "#9db4ff")
              + f'<div class="a" style="left:60px;top:960px;width:960px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,122,61,.5),transparent);filter:blur(30px)"></div>'
              + img("a_fan", -6, 380, 1092)
-             + '<div class="top" style="left:0;right:0;text-align:center;color:#F4EEE3;letter-spacing:.08em">AI JOBS GUIDE</div>'
+             + f'<div class="top" style="left:56px;color:#FF7A3D">AI JOBS</div><div class="a" style="left:0;right:0;top:46px;text-align:center;font-family:ISB;font-weight:700;font-size:34px;color:#F4EEE3;letter-spacing:-.01em;height:64px;line-height:64px">{HANDLE}</div>'
              + f'<div class="pill" style="right:44px">1/6</div>'
              + '<div class="a" style="left:0;right:0;top:130px;text-align:center;font-family:SF;font-size:116px;line-height:.98;letter-spacing:-.025em;color:#F4EEE3">'
                'Same AI job.<br><span style="font-family:SFI;color:#FF7A3D">Five different titles.</span></div>'

@@ -11,6 +11,7 @@ Flat text on flat colour, or abstract shapes alone, is **too dull**. Make carous
 - Heavy, tight bold sans headline, 2 lines, with **one highlighted phrase** in the accent colour. Cover may use a big serif (roman + italic accent) instead.
 - Meta row on top (kicker left, date right), footer rule with issue number and `n / total`, a swipe teaser with a long arrow (last slide: Save pill).
 - Dark, cinematic backgrounds with two soft colour glows and a vignette.
+- The user's Instagram handle is **@chainofthoughts.ai** (display name "Chain of thoughts"). Put it on **every slide** (footer, and top-centre on a cover).
 - Max **6 slides** per carousel. When asked for two carousels, give them **different palettes** and topics.
 - Deliver the PNGs **in chat** (SendUserFile) together with the exact caption and keywords.
 - The reference screenshots came from another creator's account: copy the style, never their name, handle, watermark or branding.
