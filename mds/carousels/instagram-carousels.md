@@ -6,6 +6,29 @@ Nothing is posted by Claude. There is no Instagram upload tool. The user posts t
 
 ---
 
+## 0. Visual style (the user's standing preference, overrides section 6 where they differ)
+
+The user rejected flat text-on-colour and pure abstract-geometry slides as "too dull" and gave screenshots of the look they want (premium AI-news carousels). Reproduce the style, not the other creator's branding.
+
+What the references have in common:
+- **Cover**: big editorial serif headline on top (roman + italic accent), one surreal glossy 3D hero in the middle (a hand lifting a chrome cloche over a glossy app-icon tile; a hand holding a compact with a logo and a script "We are Back"), chromatic rim light, film grain, sparkles, a small label bottom-left with an arrow button bottom-right, `1/N` counter pill top-right.
+- **Inside slides**: hero on top (glossy 3D spheres, app-icon tiles on a pastel gradient, a sketch next to the UI built from it), then a very heavy tight sans headline (3 lines max) with one coloured phrase (green, cyan), one grey subhead line, a `Swipe for ... ->` row, a thin rule and a footer `Nº 423 · @handle · 1/7`. A date sits top-right; a huge faded wordmark can sit across the top.
+- **Widgets, logos, 3D art are all welcome**: app UI mockups, icon tiles, brand logos for news topics, glossy objects.
+- Colour: dark base, one or two saturated glows (blue/orange, teal, pastel mesh), cream type, one accent per slide.
+
+Rules to apply:
+1. Every slide gets a hero: a 3D object or a widget mockup, never just text.
+2. 6 slides max per carousel. Two carousels in one ask means two different palettes and topics.
+3. Headlines: 2 lines, ~100px heavy grotesk, `letter-spacing -.045em`, one highlighted phrase. Cover can be serif.
+4. Text never under 32px. Keep widget copy short; use real placeholders (`[N]`) instead of invented numbers.
+5. Deliver PNGs in chat with the exact caption + 15 keywords + 5 hashtags.
+6. Build with `media/carousels/build_carousels_3d.py`: three.js renders the 3D (`3d/scene.js`: kinds `tile`, `sphere`, `cube`, `text`, `glyph`, `torus`; glyphs circle/quarter/square/half/triangle/spark/bookmark/check), HTML/CSS lays out the widgets, headless Chromium screenshots 1080x1350. Setup: `cd media/carousels && npm i three opentype.js`. Flatten overlapping font contours first (fontTools `removeOverlaps`) or letters look notched.
+7. Real brand logos: take them from the `simple-icons` npm package (do not redraw from memory) and only for news-style posts about that brand.
+
+Palettes used so far: A `#070A1E` navy + blue `#2E5BFF` + orange `#FF7A3D` + lime `#C6F000`; B `#12051F` plum + magenta `#FF2D87` + cyan `#22E5D3` + tangerine `#FF8A1F`.
+
+---
+
 ## 1. Context to assume
 
 - Niche: AI, taught by someone working in the industry. Audience is people eager to learn AI. Based in Karachi, Pakistan; spoken content is Hinglish/Roman Urdu with English tech terms.
