@@ -21,10 +21,12 @@ Rules to apply:
 2. 6 slides max per carousel. Two carousels in one ask means two different palettes and topics.
 3. Headlines: 2 lines, ~100px heavy grotesk, `letter-spacing -.045em`, one highlighted phrase. Cover can be serif.
 4. Text never under 32px. Keep widget copy short; use real placeholders (`[N]`) instead of invented numbers.
-5. Deliver PNGs in chat with the exact caption + 15 keywords + 5 hashtags.
+5. Deliver in chat with the exact caption + 15 search keywords. From carousel K onward: **no hashtags**; the caption ends with a bracketed keyword list like `[llm, chatgpt, claude, aiexplained, machinelearning]`, and **every slide is animated** (see rule 9).
 6. Build with `media/carousels/build_carousels_3d.py`: three.js renders the 3D (`3d/scene.js`: kinds `tile`, `sphere`, `cube`, `text`, `glyph`, `torus`; glyphs circle/quarter/square/half/triangle/spark/bookmark/check), HTML/CSS lays out the widgets, headless Chromium screenshots 1080x1350. Setup: `cd media/carousels && npm i three opentype.js`. Flatten overlapping font contours first (fontTools `removeOverlaps`) or letters look notched.
 7. Real brand logos on every slide that names a tool or company: `simple-icons` npm; OpenAI from `@lobehub/icons-static-svg` (simple-icons dropped it; Slack and Adobe are missing from both, so skip them). Never redraw a logo from memory.
 8. Every new carousel differs from the previous ones in design AND colour (background type, palette, hero object, type pairing). Dark glossy 3D (A, B) is one look; C is cream paper + ink + green with a matte voxel robot (`build_carousel_c.py`). D is an acid-yellow poster with a white dot-grid panel, piano-black/chrome 3D and a wide display face (`build_carousel_d.py`). No date and no issue number (`Nº`) on any carousel from D onward. Unused looks from the references: black + orange construction-brutalist, white split compare cards, peach numbered UI step grid.
+
+9. **Animation (user rule from carousel K onward).** Each slide is a looping MP4 (1080x1350, 24 fps, 4 s seamless loop, H.264 `yuv420p`, `+faststart`) plus a PNG still. Build the slide as HTML with a deterministic `window.seek(t)` timeline (floating 3D sprites, drifting bubbles, sheen sweeps, typing text, filling bars, staggered reveals that fade out at the end of the loop), capture frames with Playwright, encode with ffmpeg. Reference: `media/carousels/build_carousel_k.py`.
 
 Palettes used so far: D `#FFE600` yellow + ink `#0A0A0A` + off-white `#FAFAF5`; C `#EFE8D8` paper + ink `#10140F` + green `#0E8F50` + marker yellow `#FFD84A`; A `#070A1E` navy + blue `#2E5BFF` + orange `#FF7A3D` + lime `#C6F000`; B `#12051F` plum + magenta `#FF2D87` + cyan `#22E5D3` + tangerine `#FF8A1F`.
 
